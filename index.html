@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Be My Valentine?</title>
+
+    <!-- Page styles -->
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <!-- FULLSCREEN INTRO OVERLAY
+         - Shows the image in fullscreen
+         - On tap/click, it animates (shrinks) into the centered image spot -->
+    <div id="intro" class="intro" role="button" aria-label="Open">
+      <img
+        id="introImg"
+        class="intro-img"
+        src="valentine.jpg"
+        alt="Valentine"
+        draggable="false"
+      />
+      <div class="intro-hint">Tap to open 💘</div>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <main class="wrap">
+      <div class="card" id="card">
+        <!-- FINAL (CENTERED) IMAGE
+             - The intro image shrinks into this exact location -->
+        <img
+          id="finalImg"
+          class="hero"
+          src="valentine.jpg"
+          alt="Valentine"
+          draggable="false"
+        />
+
+        <!-- QUESTION + ANSWERS
+             - Hidden at first
+             - Revealed while the intro image is shrinking -->
+        <div id="qa" class="qa hidden">
+          <h1 class="question">Will you be my valentine?</h1>
+
+          <div class="buttons">
+            <button id="yesBtn" class="btn yes">Yes</button>
+            <button id="noBtn" class="btn no">No</button>
+          </div>
+
+          <p id="result" class="result" aria-live="polite"></p>
+        </div>
+      </div>
+    </main>
+
+    <!-- YES POPUP MODAL
+         - Appears after she clicks "Yes"
+         - Has a dismiss button ("Okay") -->
+    <div
+      id="popup"
+      class="popup hidden"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="popupTitle"
+    >
+      <div class="popup-card">
+        <div id="popupTitle" class="popup-title">
+          Then come get your flowers, silly 🌸😌
+        </div>
+        <button id="okBtn" class="popup-btn">Okay</button>
+      </div>
+    </div>
+
+    <!-- Page behavior -->
+    <script src="script.js"></script>
+  </body>
+</html>

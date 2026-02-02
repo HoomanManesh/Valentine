@@ -1,0 +1,248 @@
+/* =========================
+   GLOBAL RESET & BASE
+   ========================= */
+
+/* Use border-box so padding doesn't affect layout width */
+* {
+  box-sizing: border-box;
+}
+
+/* Ensure full height for centering logic */
+html, body {
+  height: 100%;
+}
+
+/* Page base styling */
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  background: #ffffff;            /* Clean white background */
+  color: #111;                    /* Dark readable text */
+  overflow-x: hidden;             /* Prevent horizontal scroll from animations */
+}
+
+/* Lock scrolling while intro overlay is active */
+body.intro-lock {
+  overflow: hidden;
+}
+
+/* =========================
+   MAIN LAYOUT
+   ========================= */
+
+/* Centers everything vertically & horizontally */
+.wrap {
+  min-height: 100%;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  position: relative;
+  z-index: 1;                     /* Above background effects */
+}
+
+/* Card container */
+.card {
+  width: min(520px, 92vw);        /* Responsive width */
+  text-align: center;
+  position: relative;
+  padding: 18px 18px 26px;
+}
+
+/* =========================
+   MAIN IMAGE
+   ========================= */
+
+/* Final centered image */
+.hero {
+  width: min(360px, 80vw);        /* Responsive width */
+  max-height: 60vh;               /* Prevent tall portrait overflow */
+  object-fit: contain;            /* Keep full image visible */
+  display: block;
+  margin: 0 auto 14px;
+  border-radius: 14px;
+  user-select: none;
+}
+
+/* =========================
+   QUESTION & BUTTONS
+   ========================= */
+
+/* Big bold question text */
+.question {
+  margin: 6px 0 16px;
+  font-size: 28px;
+  font-weight: 800;
+}
+
+/* Button container */
+.buttons {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  position: relative;             /* Needed for No button movement */
+  height: 56px;                   /* Prevent layout jumping */
+}
+
+/* Base button styling */
+.btn {
+  border: 0;
+  padding: 12px 20px;
+  border-radius: 12px;
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+  touch-action: manipulation;     /* Better mobile tapping */
+}
+
+/* YES button */
+.yes {
+  background: #111;
+  color: #fff;
+}
+
+/* NO button (moves around) */
+.no {
+  background: #f2f2f2;
+  color: #111;
+  position: absolute;             /* Allows free movement */
+  left: 50%;
+  transform: translate(70px, 0);  /* Initial position */
+  transition: transform 120ms linear;
+  will-change: transform;         /* Smooth animation hint */
+}
+
+/* Result text after click */
+.result {
+  margin-top: 16px;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+/* =========================
+   QUESTION APPEAR ANIMATION
+   ========================= */
+
+/* Hidden initially */
+.qa.hidden {
+  opacity: 0;
+  transform: translateY(10px);
+  pointer-events: none;
+}
+
+/* Visible state */
+.qa.show {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+  transition:
+    opacity 500ms ease,
+    transform 500ms ease;
+}
+
+/* =========================
+   FULLSCREEN INTRO OVERLAY
+   ========================= */
+
+/* Covers entire screen on load */
+.intro {
+  position: fixed;
+  inset: 0;
+  background: #ffffff;
+  display: grid;
+  place-items: center;
+  z-index: 50;                    /* Above everything */
+  cursor: pointer;
+}
+
+/* Fullscreen intro image */
+.intro-img {
+  max-width: 92vw;
+  max-height: 92vh;
+  border-radius: 18px;
+  user-select: none;
+  box-shadow: 0 10px 35px rgba(0,0,0,0.12);
+  will-change: transform;         /* Needed for shrink animation */
+}
+
+/* Tap hint text */
+.intro-hint {
+  position: fixed;
+  bottom: 28px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-weight: 700;
+  opacity: 0.85;
+}
+
+/* =========================
+   CONFETTI / HEARTS CANVAS
+   ========================= */
+
+/* Canvas that renders floating hearts */
+#fx {
+  position: fixed;
+  inset: 0;
+  z-index: 0;                     /* Behind content */
+  pointer-events: none;           /* Never blocks clicks */
+}
+
+/* =========================
+   YES POPUP MODAL
+   ========================= */
+
+/* Dark blurred overlay */
+.popup {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: rgba(0, 0, 0, 0.25);
+  backdrop-filter: blur(3px);
+  z-index: 20;                    /* Above effects, below intro */
+  padding: 18px;
+}
+
+/* Hidden state */
+.popup.hidden {
+  display: none;
+}
+
+/* Popup card */
+.popup-card {
+  width: min(420px, 92vw);
+  background: #fff;
+  border-radius: 18px;
+  padding: 18px;
+  box-shadow: 0 18px 45px rgba(0,0,0,0.18);
+  text-align: center;
+
+  /* Subtle entrance animation */
+  transform: translateY(6px) scale(0.98);
+  animation: popupIn 260ms ease-out forwards;
+}
+
+/* Popup text */
+.popup-title {
+  font-size: 20px;
+  font-weight: 800;
+  margin-bottom: 14px;
+}
+
+/* Popup dismiss button */
+.popup-btn {
+  border: 0;
+  padding: 12px 18px;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 800;
+  cursor: pointer;
+  background: #111;
+  color: #fff;
+}
+
+/* Popup entrance animation */
+@keyframes popupIn {
+  to {
+    transform: translateY(0) scale(1);
+  }
+}
