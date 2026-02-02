@@ -1,64 +1,51 @@
 /* =========================
    GLOBAL RESET & BASE
    ========================= */
+* { box-sizing: border-box; }
 
-/* Use border-box so padding doesn't affect layout width */
-* {
-  box-sizing: border-box;
-}
+html, body { height: 100%; }
 
-/* Ensure full height for centering logic */
-html, body {
-  height: 100%;
-}
-
-/* Page base styling */
 body {
   margin: 0;
   font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
-  background: #ffffff;            /* Clean white background */
-  color: #111;                    /* Dark readable text */
-  overflow-x: hidden;             /* Prevent horizontal scroll from animations */
+  background: #ffffff;
+  color: #111;
+  overflow-x: hidden; /* never allow sideways scroll */
 }
 
-/* Lock scrolling while intro overlay is active */
-body.intro-lock {
-  overflow: hidden;
-}
+/* Lock scroll while intro is visible */
+body.intro-lock { overflow: hidden; }
 
 /* =========================
-   MAIN LAYOUT
+   MAIN LAYOUT (NO SCROLL)
    ========================= */
-
-/* Centers everything vertically & horizontally */
 .wrap {
-  min-height: 100%;
+  min-height: 100svh;     /* mobile-safe viewport height */
   display: grid;
   place-items: center;
-  padding: 24px;
+  padding: 12px;          /* small padding so we don't overflow */
   position: relative;
-  z-index: 1;                     /* Above background effects */
+  z-index: 1;             /* above fx canvas */
+  overflow: hidden;       /* prevents tiny accidental scrollbars */
 }
 
 /* Card container */
 .card {
-  width: min(520px, 92vw);        /* Responsive width */
+  width: min(520px, 94vw);
   text-align: center;
   position: relative;
-  padding: 18px 18px 26px;
+  padding: 12px 12px 16px;
 }
 
 /* =========================
    MAIN IMAGE
    ========================= */
-
-/* Final centered image */
 .hero {
-  width: min(360px, 80vw);        /* Responsive width */
-  max-height: 60vh;               /* Prevent tall portrait overflow */
-  object-fit: contain;            /* Keep full image visible */
+  width: min(360px, 80vw);
+  max-height: 55svh;      /* keeps everything on one screen */
+  object-fit: contain;
   display: block;
-  margin: 0 auto 14px;
+  margin: 0 auto 10px;
   border-radius: 14px;
   user-select: none;
 }
@@ -66,24 +53,22 @@ body.intro-lock {
 /* =========================
    QUESTION & BUTTONS
    ========================= */
-
-/* Big bold question text */
 .question {
-  margin: 6px 0 16px;
+  margin: 4px 0 12px;
   font-size: 28px;
   font-weight: 800;
 }
 
-/* Button container */
+/* Stable area for buttons so layout doesn't jump */
 .buttons {
   display: flex;
   justify-content: center;
   gap: 14px;
-  position: relative;             /* Needed for No button movement */
-  height: 56px;                   /* Prevent layout jumping */
+  position: relative;
+  height: 56px;
 }
 
-/* Base button styling */
+/* Button base */
 .btn {
   border: 0;
   padding: 12px 20px;
@@ -91,80 +76,68 @@ body.intro-lock {
   font-size: 18px;
   font-weight: 700;
   cursor: pointer;
-  touch-action: manipulation;     /* Better mobile tapping */
+  touch-action: manipulation;
 }
 
-/* YES button */
 .yes {
   background: #111;
   color: #fff;
 }
 
-/* NO button (moves around) */
 .no {
   background: #f2f2f2;
   color: #111;
-  position: absolute;             /* Allows free movement */
+  position: absolute;
   left: 50%;
-  transform: translate(70px, 0);  /* Initial position */
+  transform: translate(70px, 0px);
   transition: transform 120ms linear;
-  will-change: transform;         /* Smooth animation hint */
+  will-change: transform;
 }
 
-/* Result text after click */
 .result {
-  margin-top: 16px;
+  margin-top: 12px;
   font-size: 18px;
   font-weight: 600;
 }
 
 /* =========================
-   QUESTION APPEAR ANIMATION
+   QA ENTRANCE ANIMATION
    ========================= */
-
-/* Hidden initially */
 .qa.hidden {
   opacity: 0;
   transform: translateY(10px);
   pointer-events: none;
 }
 
-/* Visible state */
 .qa.show {
   opacity: 1;
   transform: translateY(0);
   pointer-events: auto;
-  transition:
-    opacity 500ms ease,
-    transform 500ms ease;
+  transition: opacity 500ms ease, transform 500ms ease;
 }
 
 /* =========================
    FULLSCREEN INTRO OVERLAY
    ========================= */
-
-/* Covers entire screen on load */
 .intro {
   position: fixed;
   inset: 0;
   background: #ffffff;
   display: grid;
   place-items: center;
-  z-index: 50;                    /* Above everything */
+  z-index: 50;
   cursor: pointer;
 }
 
-/* Fullscreen intro image */
 .intro-img {
   max-width: 92vw;
   max-height: 92vh;
   border-radius: 18px;
   user-select: none;
   box-shadow: 0 10px 35px rgba(0,0,0,0.12);
-  will-change: transform;         /* Needed for shrink animation */
+  will-change: transform;
 }
 
-/* Tap hint text */
 .intro-hint {
   position: fixed;
   bottom: 28px;
@@ -177,20 +150,16 @@ body.intro-lock {
 /* =========================
    CONFETTI / HEARTS CANVAS
    ========================= */
-
-/* Canvas that renders floating hearts */
 #fx {
   position: fixed;
   inset: 0;
-  z-index: 0;                     /* Behind content */
-  pointer-events: none;           /* Never blocks clicks */
+  z-index: 0;
+  pointer-events: none;
 }
 
 /* =========================
    YES POPUP MODAL
    ========================= */
-
-/* Dark blurred overlay */
 .popup {
   position: fixed;
   inset: 0;
@@ -198,16 +167,12 @@ body.intro-lock {
   place-items: center;
   background: rgba(0, 0, 0, 0.25);
   backdrop-filter: blur(3px);
-  z-index: 20;                    /* Above effects, below intro */
+  z-index: 20;
   padding: 18px;
 }
 
-/* Hidden state */
-.popup.hidden {
-  display: none;
-}
+.popup.hidden { display: none; }
 
-/* Popup card */
 .popup-card {
   width: min(420px, 92vw);
   background: #fff;
@@ -215,20 +180,16 @@ body.intro-lock {
   padding: 18px;
   box-shadow: 0 18px 45px rgba(0,0,0,0.18);
   text-align: center;
-
-  /* Subtle entrance animation */
   transform: translateY(6px) scale(0.98);
   animation: popupIn 260ms ease-out forwards;
 }
 
-/* Popup text */
 .popup-title {
   font-size: 20px;
   font-weight: 800;
   margin-bottom: 14px;
 }
 
-/* Popup dismiss button */
 .popup-btn {
   border: 0;
   padding: 12px 18px;
@@ -240,9 +201,15 @@ body.intro-lock {
   color: #fff;
 }
 
-/* Popup entrance animation */
 @keyframes popupIn {
-  to {
-    transform: translateY(0) scale(1);
-  }
+  to { transform: translateY(0) scale(1); }
+}
+
+/* =========================
+   MOBILE TUNING (LESS WRAP)
+   ========================= */
+@media (max-width: 480px) {
+  .hero { max-height: 50svh; }
+  .question { font-size: 24px; }
+  .btn { font-size: 17px; padding: 11px 18px; }
 }
